@@ -1,16 +1,32 @@
-# BHW MACRO
+# BHW 매크로
 
-PowerPoint 매크로 모음(BHW 매크로) 배포 저장소입니다.
+건축 설계 문서를 만드는 사람을 위한 Windows용 PowerPoint 추가 기능입니다.
+치수선, 글꼴·그림 일괄 교체, 비슷한 객체 선택, 템플릿과 내 부품함까지 69가지 기능이 **[BHW 매크로]** 탭 하나에 있습니다.
+
+**[설치 페이지에서 시연 보기 →](https://hyunubaek.github.io/BHW-MACRO/)**
 
 ## 설치
+
 1. PowerPoint 를 모두 닫습니다.
-2. [PPT_Macro_Setup.exe](https://github.com/Hyunubaek/BHW-MACRO/raw/main/install/PPT_Macro_Setup.exe) 를 받아 실행합니다.
-   (Windows 보호 창이 나오면 [추가 정보] -> [실행])
-3. PowerPoint 를 켜면 홈 오른쪽에 [BHW 매크로] 탭이 생깁니다.
+2. [PPT_Macro_Setup.exe](install/PPT_Macro_Setup.exe) 를 받아 실행합니다. Windows 보호 창이 나오면 **[추가 정보] → [실행]**.
+3. PowerPoint 를 켜면 홈 오른쪽에 **[BHW 매크로]** 탭이 생깁니다.
 
 ## 업데이트
-설치 후에는 따로 받을 필요가 없습니다. PowerPoint 를 켤 때 하루 한 번 새 버전을 확인해 받아 두고,
-다음에 PowerPoint 를 켜면 적용됩니다. (메뉴 > 설정 > 업데이트 확인 에서 바로 확인하거나 자동 확인을 끌 수 있습니다.)
+
+설치 뒤에는 따로 받을 필요가 없습니다. PowerPoint 를 켤 때 하루 한 번 새 버전을 확인해 받아 두고, 다음에 PowerPoint 를 켜면 적용됩니다(**메뉴 › 설정 › 업데이트 확인**에서 바로 확인하거나 자동 확인을 끌 수 있습니다).
 
 ## 제거
-[PPT_Macro_Remove.exe](https://github.com/Hyunubaek/BHW-MACRO/raw/main/install/PPT_Macro_Remove.exe) 를 실행합니다.
+
+PowerPoint 를 닫고 [PPT_Macro_Remove.exe](install/PPT_Macro_Remove.exe) 를 실행합니다.
+
+## 반복 작업은 매크로에게, 시간은 설계에
+
+| 기능 | 하는 일 |
+|---|---|
+| 직선에 치수선 붙이기 | 그린 직선의 길이에 축척을 곱해 나란한 치수선을 만듭니다 |
+| 글꼴 확인·교체 | 덱에 쓰인 글꼴을 표로 보고, 체크한 글꼴을 한 글꼴로 바꿉니다 |
+| 비슷한 객체 선택 | 고른 객체와 서식이 같은 객체를 현재 슬라이드에서 한꺼번에 선택합니다 |
+| 그림 일괄 넣기·교체 | 이름이 같은 그림을 덱 전체에서 새 그림으로 바꿉니다 |
+| 템플릿으로 새 문서 · 내 부품함 | 레이아웃 묶음으로 새 문서를 만들고, 저장해 둔 부품을 꺼내 넣습니다 |
+
+쓰는 법은 **메뉴 › 설정 › 사용 설명서**에 기능마다 그림과 함께 있습니다.

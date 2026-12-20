@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업 순서 만들기 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}</style></head><body><section class="card"><div class="hd"><div class="grp-name">서식</div><h2 class="t">작업 순서 만들기</h2><p class="when">기능을 모듈처럼 이어 붙여 나만의 작업 순서를 만들고 저장합니다.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [서식] &gt; [작업 순서 만들기]</p></div><h3>따라 하기</h3><ul class="need"><li>준비: 기준 서식이나 바꿀 도형을 쓰는 단계가 있으면 이 창을 열기 전에 도형을 선택</li></ul><ol class="steps"><li>&#x27;작업 순서 만들기&#x27; 창에서 [단계 추가]로 입력 → 필터 → 동작 순서로 단계를 넣습니다. 예: 기준 서식 정하기 → 슬라이드 범위의 모든 도형 → 비슷한 도형만 → 서식 붙여넣기.</li><li>단계를 더할 때 뜨는 창에서 값을 정합니다. 나중에 단계를 더블클릭하거나 [옵션…]으로 고칠 수 있고 [위로]·[아래로]·[빼기]로 순서를 바꿉니다.</li><li>[미리 세기]를 누르면 아무것도 바꾸지 않고 단계마다 남는 도형 수를 알려 줍니다.</li><li>[실행]을 누르면 확인 창이 뜨고, [예]를 누르면 순서대로 실행됩니다. 되돌리기는 프로세스 전체가 한 번에 됩니다.</li><li>자주 쓰는 순서는 [저장]·[다른 이름으로]로 이름을 붙여 저장해 두고 [불러오기]로 다시 씁니다.</li></ol><h3>안 될 때</h3><ul class="blk"><li>단계가 없거나 첫 단계가 입력이 아님<span class="m">단계가 없습니다. [단계 추가]로 단계를 넣으세요.</span></li><li>선택한 도형이 필요한데 선택이 없음<span class="m">선택한 객체가 없습니다. 객체를 먼저 고른 뒤 이 창을 여세요.</span></li><li>조건에 맞는 도형이 없음<span class="m">조건에 맞는 객체가 없어 아무것도 바꾸지 않았습니다.</span></li></ul><div class="undo ok"><b>되돌리기</b>결과 알림 창의 [되돌리기] 또는 [마지막 작업 되돌리기]로 취소 (한 번만)</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">단계 종류</td><td class="d">-</td><td>입력(도형 모으기·기준 서식 정하기) → 필터(줄이기) → 동작(바꾸기) → 끝(선택하기·결과만 보기). 첫 단계는 입력, 끝 단계는 맨 마지막에만 둘 수 있음</td></tr><tr><td class="n">저장 위치</td><td class="d">%APPDATA%\BHW_PPT_Macro\flows\&lt;이름&gt;.json</td><td>작업 순서 파일. 기준 서식 값은 저장하지 않고 실행할 때 정함. 지우려면 탐색기에서 파일을 지움</td></tr></table><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section></body></html>

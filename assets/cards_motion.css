@@ -1,0 +1,67 @@
+/* 기능 카드 모션 (cards_motion.js). 색은 소개 영상(promo.html)의 값. 클래스는 모두 cm- 로 시작한다. */
+.cm{--cm-amber:#FBAE40;--cm-crim:#B4094D;--cm-ink:#1E1E1E;--cm-char:#404040;--cm-g1:#F2F2F2;--cm-g2:#E2E2E2;--cm-g3:#D0D0D2;--cm-mute:#6E6E73}
+
+/* 카드 무대: 480x270 고정 좌표를 카드 폭에 맞춰 늘리고 줄인다 */
+.cm-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--cm-g1);color:var(--cm-ink);
+  font-family:var(--f,Pretendard,"Malgun Gothic",sans-serif);font-variant-numeric:tabular-nums;line-height:1.2;text-align:left;word-break:keep-all;user-select:none}
+.cm-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ebe8e1;pointer-events:none}
+.cm-canvas{position:absolute;left:0;top:0;width:480px;height:270px;transform-origin:0 0}
+.cm-layer{position:absolute;inset:0}
+.cm-a{position:absolute;box-sizing:border-box;margin:0;white-space:nowrap}
+.cm-pill{display:flex;align-items:center;justify-content:center;gap:8px}
+.cm-box{display:block;box-sizing:border-box;width:16px;height:16px;border-radius:5px;border:2px solid #B5B5B8;background:#fff;flex:none}
+.cm-on .cm-box{border-color:var(--cm-ink);background:var(--cm-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 L6.5 12 L13 4.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cm-svg{position:absolute;left:0;top:0;overflow:visible}
+
+/* 범위 일괄 처리 (대표) */
+.cm-batch{margin-top:20px}
+.cm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;font-size:14px;font-weight:700;line-height:20px}
+.cm-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--cm-g1)}
+.cm-tabs span{height:28px;line-height:28px;padding:0 15px;border-radius:14px;color:var(--cm-mute)}
+.cm-tabs span.cm-on{background:var(--cm-ink);color:#fff}
+.cm-field{display:inline-flex;align-items:center;gap:8px}
+.cm-field i{box-sizing:border-box;width:11.5em;max-width:44vw;height:36px;padding:0 12px;border:2px solid var(--cm-g3);border-radius:10px;font-style:normal;font-size:16px;line-height:32px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.cm-field.cm-on i{border-color:var(--cm-amber);box-shadow:0 0 0 3px rgba(251,174,64,.3)}
+.cm-go{display:inline-block;height:36px;line-height:36px;padding:0 20px;border-radius:999px;background:var(--cm-ink);color:#fff}
+.cm-go.cm-on{background:var(--cm-amber);color:var(--cm-ink)}
+.cm-count{margin-left:auto;font-size:28px;line-height:36px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cm-grid{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);border-radius:12px;background:var(--cm-g1)}
+.cm-grid li{position:relative;aspect-ratio:16/10;border-radius:6px;background:#fff;container-type:inline-size;box-shadow:0 0 0 1px var(--cm-g3);overflow:hidden;font-variant-numeric:tabular-nums}
+.cm-grid li.cm-on{box-shadow:0 0 0 3px var(--cm-amber)}
+.cm-grid li.cm-off>*{opacity:.35}
+.cm-grid b{position:absolute;left:9%;top:11%;width:56%;height:11%;border-radius:2px;background:var(--cm-ink);transform-origin:0 50%}
+.cm-grid s{position:absolute;left:9%;width:36%;height:6%;border-radius:2px;background:var(--cm-g2);text-decoration:none}
+.cm-grid s:nth-of-type(1){top:38%}
+.cm-grid s:nth-of-type(2){top:52%}
+.cm-grid s:nth-of-type(3){top:66%;width:26%}
+.cm-grid em{position:absolute;right:8%;bottom:10%;font-style:normal;font-weight:800;font-size:16cqw;line-height:1}
+.cm-grid small{position:absolute;left:9%;bottom:10%;font-size:max(11px,9cqw);line-height:1;font-weight:700;color:var(--cm-mute)}
+.cm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-top:12px}
+.cm-note{margin:0;font-weight:600;line-height:1.6}
+/* 장면 슬라이더: 얇은 진행 막대 + 잡는 점. 누르는 높이 24px, 보이는 막대 4px */
+.cm-scrub{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;height:24px;margin:8px 0 0;padding:0;background:transparent;cursor:pointer;--p:0%}
+.cm-scrub[hidden]{display:none}
+.cm-scrub::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#1e1e1e var(--p),#e2e2e2 var(--p))}
+.cm-scrub::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,#1e1e1e var(--p),#e2e2e2 var(--p))}
+.cm-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;border:0;background:#1e1e1e;box-shadow:0 0 0 3px #fff;transition:transform .15s}
+.cm-scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:#1e1e1e;box-shadow:0 0 0 3px #fff}
+.cm-scrub:hover::-webkit-slider-thumb,.cm-scrub:active::-webkit-slider-thumb{transform:scale(1.25)}
+.cm-scrub:focus-visible{outline:2px solid #b5441c;outline-offset:2px;border-radius:6px}
+.cm-scrub:focus-visible::-webkit-slider-thumb{background:#FBAE40}
+.cm-foot .cm-scrub{width:min(100%,280px);margin:0}
+/* 범위 시연 상자·카드 목록 끝 칸 (옛 anim.css 에서 옮김) */
+.batch{margin:40px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,32px);word-break:keep-all}
+.batch h3{margin:0;font-size:clamp(23px,2.6vw,34px);line-height:1.3;letter-spacing:-.03em;font-weight:800}
+.batch .lead{margin:8px 0 0;color:var(--ink2);line-height:1.65;max-width:78ch}
+.fmore{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,36px);border-radius:14px;background:var(--ink);color:#fff}
+.fmore h3{margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.25;letter-spacing:-.03em;font-weight:800}
+.fmore h3 .num{color:#f3a07f}
+.fmore p{margin:12px 0 0;max-width:46ch;font-size:15px;line-height:1.65;color:rgba(255,255,255,.74)}
+.fmore-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:24px}
+.fmore .btn{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.fmore .btn.pri{border-color:#fff;background:#fff;color:var(--ink)}
+.fmore .btn:hover{border-color:#fff}
+.fmore .btn.pri:hover{background:var(--line)}
+@media (min-width:840px){.fmore{grid-column:span 2}}
+
+@media (max-width:560px){.cm-count{margin-left:0;width:100%}.cm-grid{padding:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.cm-grid em{font-size:17cqw}}

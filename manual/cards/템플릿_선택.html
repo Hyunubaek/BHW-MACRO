@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>템플릿으로 새 문서 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}</style></head><body><section class="card"><div class="hd"><div class="grp-name">파일</div><h2 class="t">템플릿으로 새 문서</h2><p class="when">템플릿 v2 레이아웃 묶음(프리셋)을 골라 새 문서를 만듭니다. 프리셋은 고치고 새로 저장할 수 있습니다.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [파일] &gt; [템플릿으로 새 문서]</p></div><h3>따라 하기</h3><ul class="need"><li>준비: 없음 (열린 문서가 없어도 됩니다. 열려 있는 문서는 바뀌지 않습니다)</li></ul><ol class="steps"><li>누르면 &#x27;템플릿으로 새 문서&#x27; 창이 뜹니다. 위쪽 [시작 묶음] 칩에서 묶음을 고릅니다 (설계설명서 세로(A4)·가로, 설명자료(출력겸용), 발표자료, 기술제안, 턴키). 내가 만든 프리셋은 [전체 프리셋] 목록에서 고릅니다.</li><li>왼쪽 [종류](표지 · 목차, 간지, 글 + 그림, 그림 위주, 비교 · 제안, 표 · 수치 · 자유, 종류별, 회사 소개)를 고르고, 가운데 카드를 눌러 페이지를 넣거나 뺍니다. 왼쪽 아래 [내 덱]에 새 문서에 들어갈 쪽 순서가 보입니다(창이 작으면 목록은 숨고 장수만 보입니다).</li><li>카드에 마우스를 올리면 오른쪽에 미리보기가 보입니다. 미리보기는 PowerPoint 화면 예시라서 회사 로고·글은 실제와 다를 수 있습니다. 카드는 마우스로만 고를 수 있습니다. 키보드로 고르려면 [목록으로 보기]를 켜고 분류(표지·목차·간지·본문·회사소개·연혁·기타)를 고른 뒤 체크합니다.</li><li>&#x27;준비 중&#x27; 항목은 [준비 중인 레이아웃도 보기]를 켜면 보이지만 새로 고를 수 없습니다. 프리셋에 준비 중 항목이 들어 있으면 지금 있는 레이아웃으로 대신 만들며, [대신 만들 덱]에 그 순서가 보입니다.</li><li>[용지] 칩(또는 옆 목록)에서 A3 가로 / A4 세로를 고릅니다. A3 세로·A4 가로는 준비 중입니다. 용지를 바꾸면 그 용지에 있는 같은 레이아웃으로 바뀌고 없는 것은 빠집니다(다시 바꿔도 돌아오지 않으니, 되돌리려면 저장하지 말고 프리셋을 다시 고르세요). A4 세로는 [A4 세로 여백]에서 20 mm(기본) 또는 10 mm 를 고릅니다.</li><li>[새 문서로 적용]을 누르면 고른 레이아웃만 담은 새 문서(저장 안 됨)가 열립니다. 레이아웃마다 예시 슬라이드가 1장씩 들어갑니다. [다른 이름으로 저장]으로 직접 저장합니다. 회색 점선 그림 칸은 그림을 넣거나 쓰지 않으면 지우세요(지우지 않으면 인쇄에 나옵니다).</li><li>고친 내용을 남기려면 [저장](지금 프리셋에 덮어씀) 또는 [새 프리셋](새 이름)을 누릅니다. [이름 바꾸기]·[삭제]·[가져오기]·[내보내기](.json 파일)도 이 창에서 합니다. 기본 프리셋도 고치거나 지울 수 있고, [기본으로 복원]으로 처음 상태로 복원하거나 지운 기본 프리셋을 다시 만들 수 있습니다.</li></ol><h3>안 될 때</h3><ul class="blk"><li>회사 소개 장·회사 로고가 안 보임 — 회사 장(회사 로고 포함)은 메뉴 › 설정 › [회사 메일 인증]을 마친 뒤 나옵니다. [사용 승인 로그인]과는 다른 것입니다. 인증 확인 메일이 안 보이면 스팸함도 확인하세요. 문의: archibhw@gmail.com</li><li>템플릿 폴더를 찾지 못함<span class="m">템플릿 폴더(BHW_template)를 찾지 못했습니다. 매크로 파일이 있는 폴더 안에 BHW_template 폴더가 있는지 확인하세요.</span></li><li>템플릿 파일이 없음<span class="m">템플릿 파일 &lt;이름&gt;이(가) 없습니다. BHW_template 폴더를 설치본에서 다시 복사하세요.</span></li><li>템플릿 파일이 문서 보안으로 감싸짐<span class="m">템플릿 파일 &lt;이름&gt;을(를) 열 수 없습니다. PowerPoint로 열어 저장하면 문서 보안이 걸려 이렇게 됩니다. 설치본에서 다시 복사하고, 이 파일은 열지 마세요.</span></li><li>A4 세로와 A3 가로 레이아웃이 섞임<span class="m">이 프리셋에는 A4 세로와 A3 가로 레이아웃이 섞여 있어 만들 수 없습니다. 한 문서에는 한 가지 용지만 쓸 수 있습니다.</span></li></ul><div class="undo "><b>되돌리기</b>지금 문서는 바뀌지 않고 새 문서가 열립니다</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">시작 묶음 / 전체 프리셋</td><td class="d">마지막으로 새 문서를 만든 프리셋(처음에는 목록의 첫 프리셋)</td><td>레이아웃 묶음. 사용자 폴더(%APPDATA%\BHW_PPT_Macro\presets)에 파일 하나씩 저장됩니다.</td></tr><tr><td class="n">용지 (A3 가로 / A4 세로)</td><td class="d">프리셋에 저장된 용지</td><td>한 문서에는 한 가지 용지만 씁니다.</td></tr><tr><td class="n">A4 세로 여백 (20 mm / 10 mm)</td><td class="d">20 mm</td><td>A4 세로 문서의 좌우 바깥 여백. 프리셋에는 저장되지 않고 이번 적용에만 쓰입니다.</td></tr></table><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section></body></html>

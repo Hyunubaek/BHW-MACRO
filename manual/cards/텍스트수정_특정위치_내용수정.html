@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 위치 글 고치기 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}</style></head><body><section class="card"><div class="hd"><div class="grp-name">텍스트</div><h2 class="t">같은 위치 글 고치기</h2><p class="when">기준 글과 같은 자리의 글에 앞뒤 붙이기·번호·교체를 슬라이드마다 한 번에 합니다.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [텍스트] &gt; [같은 위치 글 고치기]</p></div><div class="side"><div><h3>따라 하기</h3><ul class="need"><li>준비: 글 있는 도형 1개 선택 (기준)</li></ul><ol class="steps"><li>기준이 될 글상자 하나를 선택합니다 (글이 있는 도형).</li><li>&#x27;텍스트 일괄 수정&#x27; 창에서 &#x27;기존 글&#x27; 처리 방식을 고릅니다.</li><li>접두사·접미사, 필요하면 번호(위치·기준·시작 숫자·증가 값·자릿수)를 정합니다.</li><li>&#x27;슬라이드 범위&#x27;와 &#x27;같은 자리로 보는 오차&#x27;·&#x27;같은 자리의 기준&#x27;을 정하고 [실행]을 누릅니다.</li><li>결과 알림 창에서 고친 글상자 수를 확인합니다.</li></ol></div><div class="panel"><p class="cap">설정 창</p><div class="imgbox"><img src="../img/eb6861e5b32e.png" alt="설정 창" loading="lazy"></div></div></div><h3>안 될 때</h3><ul class="blk"><li>기준 도형을 고르지 않거나 글상자가 아님<span class="m">(선택 관련 안내 창)</span></li><li>조건에 맞는 글상자가 없음<span class="m">고친 글상자가 없습니다. 슬라이드 N 안에 고른 도형과 같은 자리의 글상자가 없습니다. ...</span></li><li>작업 중 예기치 못한 오류<span class="m">작업 중 예기치 못한 문제가 생겨 멈췄습니다. ... 결과 알림 창의 [되돌리기]로 복구할 수 있습니다.</span></li></ul><div class="undo ok"><b>되돌리기</b>결과 알림 창의 [되돌리기] 또는 [마지막 작업 되돌리기]로 취소 (한 번만)</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">기존 글</td><td class="d">그대로 두고 앞뒤에 붙이기</td><td>그대로 두고 앞뒤에 붙이기 / 전체를 새 글로 바꾸기 / 특정 글자만 찾아 바꾸기</td></tr><tr><td class="n">찾을 글 · 새 글</td><td class="d">(비어 있음)</td><td>특정 글자 바꾸기 / 전체 교체에 사용</td></tr><tr><td class="n">접두사 · 접미사</td><td class="d">(비어 있음)</td><td>앞·뒤에 붙일 글 (공백도 그대로 유지)</td></tr><tr><td class="n">번호 넣기</td><td class="d">끔</td><td>켜면 번호 위치(접두사 뒤 / 본문 뒤), 번호 기준(슬라이드 번호 그대로 / 지정한 숫자부터 차례로), 시작 숫자 1, 증가 값 1, 자릿수 0</td></tr><tr><td class="n">슬라이드 범위</td><td class="d">현재 슬라이드 번호</td><td>예: 3-10, 5, 전체</td></tr><tr><td class="n">같은 자리로 보는 오차</td><td class="d">2 mm</td><td>0~50 mm</td></tr><tr><td class="n">같은 자리의 기준</td><td class="d">위치만 (크기가 달라도)</td><td>위치만 / 위치와 크기 모두</td></tr><tr><td class="n">같은 자리에 글상자가 없는 슬라이드</td><td class="d">건너뛰기</td><td>건너뛰기 / 글상자를 새로 만들기 (기준 서식)</td></tr></table><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section></body></html>

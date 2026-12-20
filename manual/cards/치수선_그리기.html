@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>치수선 직접 그리기 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}</style></head><body><section class="card"><div class="hd"><div class="grp-name">도면</div><h2 class="t">치수선 직접 그리기</h2><p class="when"><b>이럴 때</b>치수 숫자만 입력해 치수선을 그릴 때.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [도면] &gt; [치수선 직접 그리기]</p></div><div class="panel"><p class="cap">① 설정 창에서 정하기 (구간 3000, 4500, 2500)</p><div class="imgbox"><img src="../img/52f1bc244168.png" alt="① 설정 창에서 정하기 (구간 3000, 4500, 2500)" loading="lazy"></div></div><div class="panel"><p class="cap">② 결과</p><div class="imgbox"><img src="../img/5c333f11c9b4.png" alt="② 결과" loading="lazy"></div></div><h3>따라 하기</h3><ol class="steps"><li>직선을 먼저 골라 두면 &#x27;크기 정하기&#x27;가 &#x27;선택한 직선의 길이에 맞추기&#x27;로 시작합니다. 없으면 그냥 누릅니다.</li><li>&#x27;구간 치수&#x27;에 실제 치수를 쉼표로 적습니다 (예: 3000, 4500, 2500). 그 비율대로 그려집니다.</li><li>&#x27;방향&#x27;(가로 / 세로)과 &#x27;크기 정하기&#x27;(전체 길이 직접 지정 / 축척으로 지정 / 직선 길이에 맞추기)를 고릅니다.</li><li>&#x27;모양&#x27;에서 끝 표시·글자 크기·선 굵기·색을 정합니다.</li><li>[그리기]를 누르고 완성된 치수선을 원하는 곳으로 옮깁니다.</li></ol><h3>안 될 때</h3><ul class="blk"><li>구간 치수가 잘못됨<span class="m">구간 치수는 0보다 큰 숫자를 쉼표로 구분해 입력하세요.</span></li><li>구간이 30개 초과<span class="m">구간은 30개까지 입력할 수 있습니다.</span></li><li>색을 잘못 적음<span class="m">색은 000000 같은 6자리 값으로 입력하세요. 비워 두면 테마 텍스트1색을 씁니다.</span></li><li>직선 길이에 맞추기인데 직선이 너무 짧음<span class="m">직선이 너무 짧습니다.</span></li><li>그려질 길이가 슬라이드에 안 맞음<span class="m">그려질 길이(N mm)가 슬라이드에 맞지 않습니다. 전체 길이나 축척을 바꾸세요.</span></li><li>&#x27;원래 직선은 지우기&#x27;를 켠 채 실행<span class="m">치수선을 만든 뒤 원래 직선을 지우면 [되돌리기]로 직선을 복구할 수 없습니다. 그래도 지울까요? (예/아니오, 기본 아니오)</span></li></ul><div class="undo ok"><b>되돌리기</b>결과 알림 창의 [되돌리기] 또는 [마지막 작업 되돌리기]로 취소 (한 번만)</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">구간 치수</td><td class="d">3000, 4500, 2500</td><td>0보다 큰 숫자를 쉼표·공백·세미콜론으로 구분, 최대 30개</td></tr><tr><td class="n">방향</td><td class="d">가로 (왼쪽 → 오른쪽)</td><td>가로 / 세로 (위 → 아래)</td></tr><tr><td class="n">크기 정하기</td><td class="d">직선을 골랐으면 &#x27;선택한 직선의 길이에 맞추기&#x27;, 아니면 &#x27;그려질 전체 길이를 직접 지정&#x27;</td><td>그려질 전체 길이를 직접 지정 / 축척으로 지정 (치수는 mm 로 입력) / 선택한 직선의 길이에 맞추기</td></tr><tr><td class="n">전체 길이</td><td class="d">150 mm</td><td>5~2000 mm (지정 방식일 때)</td></tr><tr><td class="n">축척 1 :</td><td class="d">100</td><td>1~100000 (축척 방식일 때)</td></tr><tr><td class="n">직선에서 떨어진 거리 · 놓을 쪽</td><td class="d">8 mm · 직선의 위쪽 (세로선은 왼쪽)</td><td>직선에 맞출 때만</td></tr><tr><td class="n">원래 직선은 지우기</td><td class="d">끔 (되돌릴 수 없음)</td><td>켜면 확인창이 뜸</td></tr><tr><td class="n">구간이 2개 이상이면 전체 치수선도 함께 그리기</td><td class="d">켬</td><td>-</td></tr><tr><td class="n">끝 표시</td><td class="d">화살표 (템플릿 모양)</td><td>건축 사선 (/) / 화살표 (템플릿 모양) / 없음 / 채운 화살촉 / 열린 화살촉 / 점 (dot)</td></tr><tr><td class="n">글자 크기 · 선 굵기</td><td class="d">9 pt · 0.5 pt</td><td>글자 9 이상 60 / 선 0.5 pt, 1 pt, 2 pt</td></tr><tr><td class="n">치수보조선 길이</td><td class="d">3 mm</td><td>0~50 mm, 0 이면 없음</td></tr><tr><td class="n">단위 글자 · 색</td><td class="d">(비움)</td><td>단위 예: mm, m. 비우면 숫자만 (12,000). 색 비우면 테마 텍스트1색</td></tr></table><p class="unit">pt 는 선·글자 크기 단위입니다. 1pt 는 약 0.35 mm.</p><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section></body></html>

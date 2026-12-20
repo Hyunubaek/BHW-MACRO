@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>색 확인·교체 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}@media (max-width:1140px){.card{width:100%;padding:16px 14px}.side{grid-template-columns:1fr}.pair{flex-direction:column}}</style></head><body><section class="card"><div class="hd"><div class="grp-name">서식</div><h2 class="t">색 확인·교체</h2><p class="when">쓰인 색(채우기·선·글자·배경·차트)을 보여 주고 한 색을 다른 색이나 테마색으로 바꿉니다.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [서식] &gt; [색 확인·교체]</p></div><div class="mm" data-mm="색_보고_교체"></div><div class="stills"><div class="panel"><p class="cap">① 누르기 전</p><div class="imgbox"><img src="../img/5d46df128e42.png" alt="① 누르기 전" loading="lazy"></div></div><div class="panel"><p class="cap">② 바꿀 색과 새 색 고르기</p><div class="imgbox"><img src="../img/23d4fbe1f566.png" alt="② 바꿀 색과 새 색 고르기" loading="lazy"></div></div><div class="panel"><p class="cap">③ 결과</p><div class="imgbox"><img src="../img/8a7db06b9877.png" alt="③ 결과" loading="lazy"></div></div></div><h3>따라 하기</h3><ol class="steps"><li>누르면 파일에서 쓰인 색을 모아 보여 줍니다 (곳 수 표시). 테마색은 직접 지정한 색과 다른 칸으로 나옵니다.</li><li>바꿀 색 칸(색 견본)을 누릅니다.</li><li>[색 고르기…], 테마색+밝기, 또는 [선택 도형에서]로 새 색을 정합니다. 필요하면 &#x27;투명도 %&#x27;를 체크합니다.</li><li>바꿀 대상(글자색 / 채우기 색 / 선 색 / 슬라이드 배경)과 범위(선택한 도형 / 현재 슬라이드 / 지정 슬라이드 / 전체 슬라이드)를 고릅니다.</li><li>[교체]를 누릅니다. 되돌리려면 결과 창의 [색 되돌리기].</li><li>[내 서식] [내 서식…]에서 지금 정한 새 색(직접 색 또는 테마색+밝기)·투명도·바꿀 대상(글자·채우기·선·배경)을 이름 붙여 저장하거나(최대 10개) 불러옵니다. 바꿀 색(견본)과 적용 범위는 문서마다 달라 저장하지 않습니다.</li></ol><h3>안 될 때</h3><ul class="blk"><li>색을 못 찾음<span class="m">색을 찾지 못했습니다. 도형이나 글에 색이 들어 있는지 확인한 뒤 다시 실행하세요.</span></li><li>&#x27;선택한 도형&#x27; 범위인데 선택이 없음<span class="m">&#x27;선택한 도형&#x27;의 색을 바꾸려면 도형을 먼저 고르세요. (선택 안내 창)</span></li></ul><div class="undo ok"><b>되돌리기</b>결과 알림 창의 [되돌리기] 또는 [마지막 작업 되돌리기]로 취소 (한 번만)</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">글자색 / 채우기 색 / 선 색</td><td class="d">모두 체크</td><td>체크한 종류의 색만 바꿈. 채우기는 단색·그라데이션 정지점·패턴 전경/배경</td></tr><tr><td class="n">슬라이드 배경</td><td class="d">끔</td><td>마스터를 따르는 슬라이드는 그 슬라이드만 자체 배경으로 바꿈</td></tr><tr><td class="n">투명도 %</td><td class="d">끔</td><td>체크했을 때만 바꿈</td></tr><tr><td class="n">적용 범위</td><td class="d">-</td><td>선택한 도형 / 현재 슬라이드 / 지정 슬라이드 / 전체 슬라이드</td></tr><tr><td class="n">내 서식…</td><td class="d">-</td><td>새 색·투명도·바꿀 대상만 저장합니다</td></tr></table><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section><style>.mm.mm-ready{margin:12px 0 4px}
+.mm-stage{position:relative;width:100%;overflow:hidden;border:1px solid #bbb;border-radius:6px;background:#e9e9e9;cursor:pointer;-webkit-user-select:none;user-select:none}
+.mm-world{position:absolute;left:0;top:0;width:960px;height:600px;transform-origin:0 0;line-height:1.25;word-break:keep-all;overflow-wrap:normal;background:#e9e9e9}
+.mm-world div{position:absolute;box-sizing:border-box;white-space:nowrap}
+.mm-world img{display:block;width:100%;height:100%}
+.mm-title{left:0;top:0;width:960px;height:28px;line-height:28px;background:#b7472a;color:#fff;text-align:center;font-size:13px}
+.mm-tabs{left:0;top:28px;width:960px;height:28px;background:#fff;border-bottom:1px solid #d8d8d8}
+.mm-tab{top:0;height:27px;line-height:27px;text-align:center;font-size:13px;color:#333;border-bottom:2px solid transparent}
+.mm-tab.on{color:#b7472a;font-weight:700;border-bottom-color:#b7472a}
+.mm-rib{left:0;top:56px;width:960px;height:78px;background:#fff;border-bottom:1px solid #c8c8c8}
+.mm-homerib,.mm-bhw{left:0;top:56px;width:960px;height:78px}
+.mm-ph{top:14px;height:40px;background:#efefef;border-radius:4px}
+.mm-btn{top:3px;width:56px;height:61px;border-radius:4px;text-align:center;font-size:12px;color:#222}
+.mm-btn svg{display:block;margin:2px auto 0}
+.mm-btn span{display:block;margin-top:1px;line-height:14px}
+.mm-btn b{font-size:9px;font-weight:400;display:block;line-height:10px;color:#666}
+.mm-btn.on{background:#f4d3c9}
+.mm-grp{top:63px;height:15px;line-height:15px;text-align:center;font-size:11px;color:#666}
+.mm-sep{top:6px;width:1px;height:66px;background:#ddd}
+.mm-side{left:0;top:134px;width:140px;height:466px;background:#f4f4f4;border-right:1px solid #ccc}
+.mm-num{position:absolute;left:8px;top:12px;font-size:12px;color:#b7472a}
+.mm-thumb{left:22px;top:146px;width:110px;border:2px solid #b7472a;background:#fff}
+.mm-world .mm-thumb img{height:auto}
+.mm-slide{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+.mm-layer{left:0;top:0;width:0;height:0}
+.mm-sel{border:1.5px solid #1a6fe0}
+.mm-sel i{position:absolute;width:7px;height:7px;border:1.5px solid #1a6fe0;border-radius:50%;background:#fff}
+.mm-sel i:nth-child(1){left:-4px;top:-4px}.mm-sel i:nth-child(2){right:-4px;top:-4px}.mm-sel i:nth-child(3){left:-4px;bottom:-4px}.mm-sel i:nth-child(4){right:-4px;bottom:-4px}
+.mm-cover{background:#fff}
+.mm-menu{left:0;top:130px;width:232px;padding:6px 0;background:#fff;border:1px solid #bbb;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;z-index:3}
+.mm-world .mm-menu div{position:static;height:24px;line-height:24px;padding:0 14px;font-size:13px;color:#222}
+.mm-world .mm-menu div.on{background:#f4d3c9;font-weight:700}
+.mm-dlg{display:none;box-shadow:0 10px 34px rgba(0,0,0,.42);background:#fff;z-index:4}
+.mm-msg{display:none;left:270px;top:220px;width:420px;height:168px;background:#fff;border:1px solid #888;box-shadow:0 10px 34px rgba(0,0,0,.42);z-index:4}
+.mm-world .mm-msg .h{left:0;top:0;width:100%;height:32px;line-height:32px;padding:0 14px;background:#f0ede6;font-size:14px;font-weight:700}
+.mm-msg small{float:right;font-weight:400;font-size:11px;color:#666}
+.mm-world .mm-msg .x{left:16px;top:46px;width:388px;white-space:pre-line;font-size:14px;line-height:21px;color:#222}
+.mm-world .mm-msg .ok{left:260px;top:120px;width:92px;height:32px;line-height:32px;text-align:center;background:#1c1c1f;color:#fff;font-size:14px}
+.mm-top{z-index:5}
+.mm-ring{border:3px solid #e8590c;border-radius:5px;box-shadow:0 0 0 3px rgba(232,89,12,.22)}
+.mm-ripple{left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(232,89,12,.38);border:3px solid #e8590c;opacity:0;z-index:6;pointer-events:none}
+.mm-cur{left:0;top:0;width:26px;height:30px;transform-origin:3px 2px;z-index:7;pointer-events:none}
+.mm-bar{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0}
+.mm-badge{flex:none;width:46px;height:26px;line-height:26px;text-align:center;border-radius:13px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
+.mm-cap{flex:1 1 0;min-width:0;font-size:16px;line-height:20px;font-weight:700}
+.mm-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mm-range{-webkit-appearance:none;appearance:none;flex:1 1 200px;min-width:0;height:28px;margin:0;background:transparent;cursor:pointer}
+.mm-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p,0%),#d0d0d0 var(--p,0%))}
+.mm-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--accent);border:0}
+.mm-range:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}
+.mm-range::-moz-range-track{height:4px;background:#d0d0d0}
+.mm-range::-moz-range-progress{height:4px;background:var(--accent)}
+.mm-range::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--accent)}
+.mm-dots{display:flex;gap:6px}
+.mm-dots button{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;font:700 13px/26px Pretendard,"Malgun Gothic",sans-serif;color:var(--sub);cursor:pointer}
+.mm-dots button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+details.mm-stills{margin:8px 0}
+details.mm-stills>summary{cursor:pointer;color:var(--sub);font-weight:700}
+@media print{.mm{display:none}}
+</style><script>window.BHW_MM={"prefix":"../","menus":[["자주 쓰는 것",["서식 복사 (1단계)","서식 붙여넣기 (2단계)","표 서식 복사·스타일","사진대지 격자 배치","안내선 (여백·단·격자)","마지막 작업 되돌리기"]],["서식",["비슷한 객체 선택","서식 복사 (1단계)","서식 붙여넣기 (2단계)","작업 순서 만들기","글꼴 확인·교체","색 확인·교체","줄 간격 통일","한글·영문 글꼴 분리","단위 표기 통일","선 서식 바꾸기","점선 만들기 (간격 지정)","점선 수정"]],["텍스트",["단어 수정표 만들기","단어 수정표 적용","같은 위치 글 고치기","같은 위치 글 크기 지정","같은 위치 글 색 통일","글 크기 위계 정리","숫자 천단위 콤마 넣기","단어 중간 줄바꿈 정리"]],["표",["표 양식으로 만들기","표 헤더·본문 열 폭 맞추기","표 헤더·본문 함께 선택","엑셀 범위 표로 가져오기","엑셀 연결 새로고침","라벨에 엑셀 셀 연결","표 열·행 크기 맞춤","표 크기 숫자로 조절","표 칸 앞뒤 글 붙이기","표 서식 복사·스타일","표 위치 통일"]],["그림·사진",["그림 일괄 넣기·교체","사진대지 격자 배치","그림 목록 보기"]],["도형·배치",["도형 맞춤·크기·간격","도형 행·열 복제","도형 경로 따라 복제","내 부품함 (꺼내 쓰기)","선택 도형 부품화","부품 일괄 갱신","부품 갱신 되돌리기","마지막 작업 되돌리기"]],["도면",["안내선 (여백·단·격자)","치수선 직접 그리기","직선에 치수선 붙이기","기준선 치수선","두 점 정렬 치수선","각도 치수선","반지름·지름 치수선","레벨(표고) 표기","지시선 주석","소스 삽입 (템플릿 소스)","축척 막대·방위표","범례 만들기","범례 색 반영"]],["파일",["목차 자동 생성","슬라이드 점검","도형 이름·대체 텍스트","템플릿으로 새 문서","내 로고(CI) 넣기","내 로고(CI) 지우기","미사용 레이아웃 삭제","PDF·이미지 저장","슬라이드 범위 새 파일","표 엑셀로 내보내기","텍스트 전체 추출"]],["CAD",["CAD 도형 가져오기","선택 도형 CAD로 보내기","슬라이드 전체 CAD 전송"]],["설정",["마지막 매크로 반복","저장된 설정 초기화","업데이트 확인","사용 승인 로그인","회사 메일 인증","사용 승인 로그아웃","사용 설명서","단축키로 실행","단축키 도우미"]]],"img":{"img/5d46df128e42.png":["img/5d46df128e42.png",1100,778],"img/23d4fbe1f566.png":["img/23d4fbe1f566.png",641,572],"img/8a7db06b9877.png":["img/8a7db06b9877.png",1100,778]},"scenes":{"색_보고_교체":{"slide":"img/5d46df128e42.png","ref":2000,"steps":[{"cap":"[BHW 매크로] 탭을 누릅니다","acts":[["tab"]]},{"cap":"BHW 도구 묶음에서 [서식] → [색 확인·교체]","acts":[["menu","서식","색 확인·교체"]]},{"cap":"쓰인 색 목록에서 바꿀 색 칸을 누릅니다","acts":[["dlg","img/23d4fbe1f566.png"],["press",369,141,[355,128,29,27]]]},{"cap":"새 색을 정합니다 (예: 테마색 강조 1)","acts":[["ring",[327,250,66,40],[383,297,141,25]]]},{"cap":"바꿀 대상과 범위를 확인하고 [교체]","acts":[["ring",[17,402,96,70],[328,427,104,20]],["press",470,533]]},{"cap":"그 색을 쓴 곳이 한꺼번에 바뀝니다","acts":[["result","img/8a7db06b9877.png",[[170,330,718,472]]]]}]}}};</script><script>/* 사용 설명서 조작 움직임. <div class="mm" data-mm="기능 id"> 자리에 PowerPoint 화면 모양을 그리고
+   포인터가 누르는 순서를 보여 준다. 슬라이드·설정 창은 설명서의 기존 캡처 그림을 쓴다.
+   모든 장면은 시각 t(초)만으로 정해진다(같은 t = 같은 화면). 외부 요청·모듈 없음. */
+(function () {
+  "use strict";
+  var D = window.BHW_MM;
+  if (!D || !document.querySelector) return;
+  var W = 960, H = 600;
+  var TABS = [["파일", 44], ["홈", 36], ["BHW 매크로", 86], ["삽입", 44], ["그리기", 52], ["디자인", 52], ["전환", 44], ["애니메이션", 76], ["슬라이드 쇼", 82], ["검토", 44], ["보기", 44]];
+  var BIG = ["매크로 메뉴", "단축키로 실행", "마지막 반복"];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var all = [];
+
+  function mk(p, cls, css, html) {
+    var e = document.createElement("div");
+    e.className = cls;
+    if (css) for (var k in css) e.style[k] = typeof css[k] === "number" && k !== "opacity" && k !== "zIndex" ? css[k] + "px" : css[k];
+    if (html !== undefined) e.innerHTML = html;
+    p.appendChild(e);
+    return e;
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(x) { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function menuX(i) { return 208 + i * 60; }
+  function tabX(n) { var x = 8, i; for (i = 0; i < TABS.length; i++) { if (TABS[i][0] === n) return x + TABS[i][1] / 2; x += TABS[i][1]; } return x; }
+  function menuIndex(n) { for (var i = 0; i < D.menus.length; i++) if (D.menus[i][0] === n) return i; return 0; }
+  function icon(i) {
+    var k = i % 4, s = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">';
+    if (k === 0) s += '<rect x="3" y="3" width="14" height="14" fill="#e8913a"/><rect x="11" y="11" width="14" height="14" fill="#4a7fb5"/>';
+    if (k === 1) s += '<rect x="4" y="3" width="20" height="22" fill="#fff" stroke="#666"/><path d="M8 9h12M8 14h12M8 19h8" stroke="#4a7fb5" stroke-width="2"/>';
+    if (k === 2) s += '<rect x="3" y="5" width="22" height="18" fill="#fff" stroke="#666"/><path d="M3 11h22M3 17h22M11 5v18M18 5v18" stroke="#666"/>';
+    if (k === 3) s += '<circle cx="11" cy="11" r="8" fill="#6aa58c"/><rect x="11" y="11" width="13" height="13" fill="#fff" stroke="#666"/>';
+    return s + "</svg>";
+  }
+
+  /* ---------- 장면 풀기: 동작 목록 -> 시간표 ---------- */
+  function compile(sc) {
+    var T = .4, ev = [], path = [[0, 700, 420]], clicks = [], cams = [{ t: 0, m: "all", x: 480, y: 300 }], steps = [];
+    var slide = D.img[sc.slide], sl = fit(slide), dlg = null, dg = null;
+    function set(t, f) { ev.push([t, f]); }
+    function fit(img) {
+      var k = Math.min(780 / img[1], 440 / img[2]);
+      return { w: img[1] * k, h: img[2] * k, x: 555 - img[1] * k / 2, y: 368 - img[2] * k / 2 };
+    }
+    function sx(x) { return sl.x + x * sl.w / sc.ref; }
+    function sy(y) { return sl.y + y * sl.w / sc.ref; }
+    function box(a) { return { x: sx(a[0]), y: sy(a[1]), w: a[2] * sl.w / sc.ref, h: a[3] * sl.w / sc.ref }; }
+    function dfit(img) {
+      var k = Math.min(1, 620 / img[1], 568 / img[2]);
+      return { k: k, w: img[1] * k, h: img[2] * k, x: 480 - img[1] * k / 2, y: Math.max(16, (600 - img[2] * k) / 2) };
+    }
+    function cam(t, m, x, y) { cams.push({ t: t, m: m, x: x, y: y }); }
+    function go(x, y, mode) {          /* 포인터를 옮겨 누른다. 누른 시각을 돌려준다 */
+      var last = path[path.length - 1];
+      if (T > last[0]) path.push([T, last[1], last[2]]);
+      cam(T + .1, mode || "point", x, y);
+      T += .7;
+      path.push([T, x, y]);
+      T += .15;
+      clicks.push([T, x, y]);
+      var at = T;
+      T += .55;
+      return at;
+    }
+    sc.steps.forEach(function (st) {
+      steps.push({ t: T - .1, cap: st.cap });
+      st.acts.forEach(function (a) {
+        var n = a[0], t, mi, items, x, y;
+        if (n === "tab") {
+          t = go(tabX("BHW 매크로"), 41);
+          set(t, function (s) { s.tab = 1; });
+        } else if (n === "menu") {
+          mi = menuIndex(a[1]); items = D.menus[mi][1];
+          t = go(menuX(mi) + 28, 92);
+          set(t, function (s) { s.menu = mi; s.sub = -1; });
+          x = Math.min(menuX(mi), W - 240) + 100;
+          var ii = items.indexOf(a[2]);
+          y = 130 + 6 + ii * 24 + 12;
+          t = go(x, y);
+          set(t - .5, function (s) { s.sub = ii; });
+          set(t + .3, function (s) { s.menu = -1; });
+        } else if (n === "slide-click") {
+          t = go(sx(a[1]), sy(a[2]));
+          if (a[3]) { var bs = a[3].map(box); set(t, function (s) { s.sel = bs; }); }
+        } else if (n === "unselect") {
+          set(T, function (s) { s.sel = []; });
+        } else if (n === "dlg") {
+          var img = D.img[a[1]]; dg = dfit(img);
+          (function (im, g) { set(T, function (s) { s.dlg = [im, g]; s.ring = []; s.msg = null; }); })(img, dg);
+          cam(T, "dlg", 480, dg.y + dg.h / 2);
+          dlg = a[1];
+          T += .9;
+        } else if (n === "ring") {
+          var rs = a.slice(1).map(function (r) { return { x: dg.x + r[0] * dg.k, y: dg.y + r[1] * dg.k, w: r[2] * dg.k, h: r[3] * dg.k }; });
+          cam(T, "point", rs[0].x + rs[0].w / 2, rs[0].y + rs[0].h / 2);
+          rs.forEach(function (r, i) { set(T + .5 + i * .22, function (s) { s.ring = s.ring.concat([r]); }); });
+          T += 1.1 + rs.length * .22;
+        } else if (n === "press") {
+          t = go(dg.x + a[1] * dg.k, dg.y + a[2] * dg.k);
+          if (a[3]) (function (r) { set(t, function (s) { s.ring = s.ring.concat([r]); }); })({ x: dg.x + a[3][0] * dg.k, y: dg.y + a[3][1] * dg.k, w: a[3][2] * dg.k, h: a[3][3] * dg.k });
+        } else if (n === "msg") {
+          (function (m) { set(T, function (s) { s.dlg = null; s.ring = []; s.msg = m; }); })({ title: a[1], text: a[2], ok: a[3] });
+          cam(T, "point", 480, 300);
+          T += 1.6;
+          t = go(480 + 96, 300 + 56);
+          set(t + .15, function (s) { s.msg = null; });
+        } else if (n === "result") {
+          var nk = a[1] ? D.img[a[1]] : null;
+          set(T, function (s) { s.dlg = null; s.msg = null; s.ring = []; s.sel = []; if (nk) s.img = nk; });
+          cam(T, "slide", 555, 368);
+          set(T, function (s) { s.done = 1; });
+          if (a[2]) { var hs = a[2].map(box); set(T + .6, function (s) { s.ring = hs; }); }
+          T += 2.6;
+        } else if (n === "hide") {
+          var cs = a[1].map(box); set(0, function (s) { s.cover = cs; });
+        } else if (n === "show") {
+          set(T, function (s) { s.cover = []; });
+        }
+      });
+      T += .25;
+    });
+    var len = Math.round((T + .6) * 20) / 20;
+    ev.sort(function (a, b) { return a[0] - b[0]; });
+    return { len: len, ev: ev, path: path, clicks: clicks, cams: cams, steps: steps, slide: slide, sl: sl };
+  }
+
+  /* ---------- 화면 만들기 ---------- */
+  function build(host, sc, title) {
+    var c = compile(sc), P = D.prefix;
+    var stage = mk(host, "mm-stage");
+    stage.setAttribute("aria-hidden", "true");
+    stage.title = "누르면 잠깐 멈추거나 다시 재생합니다";
+    var world = mk(stage, "mm-world");
+    mk(world, "mm-title", null, "PowerPoint");
+    var tabs = mk(world, "mm-tabs"), x = 8, tabEls = {};
+    TABS.forEach(function (t) { tabEls[t[0]] = mk(tabs, "mm-tab", { left: x, width: t[1] }, esc(t[0])); x += t[1]; });
+    mk(world, "mm-rib");
+    var home = mk(world, "mm-homerib");
+    [12, 84, 196, 330, 420].forEach(function (l, i) { mk(home, "mm-ph", { left: l, width: [56, 96, 118, 74, 130][i] }); });
+    var rib = mk(world, "mm-bhw"), menuEls = [];
+    BIG.forEach(function (n, i) { mk(rib, "mm-btn", { left: 8 + i * 60 }, icon(i + 3) + "<span>" + n.replace(" ", "<br>") + "</span>"); });
+    mk(rib, "mm-grp", { left: 8, width: 176 }, "매크로 메뉴");
+    mk(rib, "mm-sep", { left: 196 });
+    D.menus.forEach(function (m, i) { menuEls.push(mk(rib, "mm-btn", { left: menuX(i) }, icon(i) + "<span>" + esc(m[0]) + "<br><b>&#9662;</b></span>")); });
+    mk(rib, "mm-grp", { left: 208, width: D.menus.length * 60 - 4 }, "BHW 도구");
+    mk(world, "mm-side", null, '<span class="mm-num">1</span>');
+    var thumb = mk(world, "mm-thumb");
+    var thumbImg = document.createElement("img"); thumb.appendChild(thumbImg);
+    var slide = mk(world, "mm-slide", { left: c.sl.x, top: c.sl.y, width: c.sl.w, height: c.sl.h });
+    var img = document.createElement("img"); img.alt = ""; slide.appendChild(img);
+    var covers = mk(world, "mm-layer"), sels = mk(world, "mm-layer");
+    var dd = mk(world, "mm-menu");
+    var dlgBox = mk(world, "mm-dlg");
+    var dimg = document.createElement("img"); dimg.alt = ""; dlgBox.appendChild(dimg);
+    var msg = mk(world, "mm-msg");
+    var rings = mk(world, "mm-layer mm-top");
+    var ripple = mk(world, "mm-ripple");
+    var cur = mk(world, "mm-cur", null, '<svg width="26" height="30" viewBox="0 0 28 32"><path d="M3 2V25L9 19.5L13 29L17.2 27.2L13.3 18H21.5Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>');
+
+    var bar = mk(host, "mm-bar");
+    var badge = mk(bar, "mm-badge"), cap = mk(bar, "mm-cap");
+    var ctl = mk(host, "mm-ctl");
+    var range = document.createElement("input");
+    range.type = "range"; range.className = "mm-range"; range.min = 0; range.max = c.len; range.step = .05;
+    range.setAttribute("aria-label", title + " 장면 위치");
+    ctl.appendChild(range);
+    var dots = mk(ctl, "mm-dots"), dotEls = c.steps.map(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = i + 1;
+      b.setAttribute("aria-label", (i + 1) + "단계: " + s.cap);
+      b.onclick = function () { me.paused = true; me.seek(i + 1 < c.steps.length ? c.steps[i + 1].t - .3 : c.len); };
+      dots.appendChild(b);
+      return b;
+    });
+
+    var cw = 0, lastKey = "", now = 0;
+    function camRect(k) {
+      var narrow = cw < 600, v, x = k.x, g;
+      if (k.m === "all") v = W;
+      else if (k.m === "slide") v = narrow ? 800 : W;
+      else if (k.m === "dlg") v = narrow ? 640 : W;
+      else if (narrow) v = 480;
+      else {
+        /* 작게 줄여 넣은 창만 살짝 확대하고, 창의 가로는 다 보이게 한다 */
+        g = state(k.t + .2).dlg;
+        if (g && g[1].k < .7) { v = Math.max(g[1].w + 60, 720); x = 480; } else v = W;
+      }
+      var h = v * H / W;
+      return { x: clamp(x - v / 2, 0, W - v), y: clamp(k.y - h / 2, 0, H - h), w: v };
+    }
+    function state(t) {
+      var s = { tab: 0, menu: -1, sub: -1, sel: [], cover: [], dlg: null, ring: [], msg: null, img: c.slide, done: 0 };
+      for (var i = 0; i < c.ev.length && c.ev[i][0] <= t; i++) c.ev[i][1](s);
+      return s;
+    }
+    function rects(layer, list, cls, handles) {
+      layer.textContent = "";
+      list.forEach(function (r) {
+        var e = mk(layer, cls, { left: r.x, top: r.y, width: r.w, height: r.h });
+        if (handles) e.innerHTML = "<i></i><i></i><i></i><i></i>";
+      });
+    }
+    function draw(t) {
+      now = t;
+      var s = state(t), i;
+      var key = [s.tab, s.menu, s.sub, s.sel.length, s.cover.length, s.dlg ? s.dlg[0][0] : "", s.ring.length, s.msg ? s.msg.title : "", s.img[0], s.done].join("|");
+      if (key !== lastKey) {
+        lastKey = key;
+        for (var n in tabEls) tabEls[n].classList.toggle("on", n === (s.tab ? "BHW 매크로" : "홈"));
+        rib.style.display = s.tab ? "block" : "none";
+        home.style.display = s.tab ? "none" : "block";
+        menuEls.forEach(function (e, k) { e.classList.toggle("on", k === s.menu); });
+        dd.style.display = s.menu < 0 ? "none" : "block";
+        if (s.menu >= 0) {
+          dd.style.left = Math.min(menuX(s.menu), W - 240) + "px";
+          dd.innerHTML = D.menus[s.menu][1].map(function (it, k) { return '<div class="' + (k === s.sub ? "on" : "") + '">' + esc(it) + "</div>"; }).join("");
+        }
+        if (img.getAttribute("src") !== P + s.img[0]) { img.src = P + s.img[0]; thumbImg.src = P + s.img[0]; }
+        rects(sels, s.sel, "mm-sel", true);
+        rects(covers, s.cover, "mm-cover");
+        rects(rings, s.ring, "mm-ring");
+        if (s.dlg) {
+          var g = s.dlg[1];
+          if (dimg.getAttribute("src") !== P + s.dlg[0][0]) dimg.src = P + s.dlg[0][0];
+          dlgBox.style.cssText = "display:block;left:" + g.x + "px;top:" + g.y + "px;width:" + g.w + "px;height:" + g.h + "px";
+        } else dlgBox.style.display = "none";
+        msg.style.display = s.msg ? "block" : "none";
+        if (s.msg) msg.innerHTML = '<div class="h">' + esc(s.msg.title) + '<small>간단히 그린 창</small></div><div class="x">' + esc(s.msg.text) + '</div><div class="ok">' + esc(s.msg.ok) + "</div>";
+      }
+      /* 포인터 */
+      var p = c.path, px = p[0][1], py = p[0][2];
+      for (i = 1; i < p.length; i++) {
+        if (t >= p[i][0]) { px = p[i][1]; py = p[i][2]; continue; }
+        if (t > p[i - 1][0]) { var m = ease((t - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); px = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * m; py = p[i - 1][2] + (p[i][2] - p[i - 1][2]) * m; }
+        break;
+      }
+      var press = 1, rp = -1, rx = 0, ry = 0;
+      c.clicks.forEach(function (k) {
+        var u = t - k[0];
+        if (u >= 0 && u < .16) press = .82;
+        if (u >= 0 && u < .6) { rp = u / .6; rx = k[1]; ry = k[2]; }
+      });
+      /* 카메라 */
+      var a = c.cams[0], b = null;
+      for (i = 0; i < c.cams.length; i++) { if (c.cams[i].t <= t) { b = a; a = c.cams[i]; } }
+      var r = camRect(a);
+      if (b) { var q = ease((t - a.t) / .55); if (q < 1) { var o = camRect(b); r = { x: o.x + (r.x - o.x) * q, y: o.y + (r.y - o.y) * q, w: o.w + (r.w - o.w) * q }; } }
+      var z = cw / r.w;
+      world.style.transform = "scale(" + z + ") translate(" + (-r.x) + "px," + (-r.y) + "px)";
+      var inv = 1 / Math.max(z, .9);
+      cur.style.transform = "translate(" + (px - 3 * inv) + "px," + (py - 2 * inv) + "px) scale(" + (press * Math.max(1, inv)) + ")";
+      if (rp < 0) ripple.style.opacity = 0;
+      else { ripple.style.opacity = 1 - rp; ripple.style.transform = "translate(" + (rx - 22) + "px," + (ry - 22) + "px) scale(" + (.25 + rp) + ")"; }
+      /* 설명 줄 */
+      var si = 0;
+      for (i = 0; i < c.steps.length; i++) if (t >= c.steps[i].t) si = i;
+      if (badge.textContent !== (si + 1) + "/" + c.steps.length) badge.textContent = (si + 1) + "/" + c.steps.length;
+      if (cap.textContent !== c.steps[si].cap) cap.textContent = c.steps[si].cap;
+      dotEls.forEach(function (d, k) { d.classList.toggle("on", k === si); });
+      range.value = t;
+      range.style.setProperty("--p", (t / c.len * 100) + "%");
+      range.setAttribute("aria-valuetext", (si + 1) + "단계, " + t.toFixed(1) + "초 / " + c.len.toFixed(1) + "초");
+    }
+    function size() {
+      var w = host.clientWidth;
+      if (!w || w === cw) return;
+      cw = w;
+      stage.style.height = (w * H / W) + "px";
+      draw(now);
+    }
+
+    var me = {
+      host: host, len: c.len, steps: c.steps, clicks: c.clicks, visible: false, paused: false, t: 0, hold: 0,
+      seek: function (t) { me.t = clamp(t, 0, c.len); me.hold = 0; size(); draw(me.t); },
+      size: size
+    };
+    range.addEventListener("input", function () { me.paused = true; me.seek(+range.value); });
+    function toggle() { me.paused = !me.paused; if (!me.paused) { if (me.t >= me.len) me.seek(0); start(); } }
+    stage.addEventListener("click", toggle);
+    range.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); toggle(); } });
+    if (reduce && reduce.matches) { me.paused = true; me.t = c.len; }
+    if (window.ResizeObserver) new ResizeObserver(size).observe(host);
+    else window.addEventListener("resize", size);
+    size(); draw(me.t);
+    return me;
+  }
+
+  /* ---------- 재생 ---------- */
+  var last = 0, running = false;
+  function tick(ts) {
+    var dt = last ? Math.min((ts - last) / 1000, .1) : 0, any = false;
+    last = ts;
+    all.forEach(function (m) {
+      if (!m.visible || m.paused) return;
+      any = true;
+      if (m.t >= m.len) { m.hold += dt; if (m.hold > 2.5) m.seek(0); return; }
+      m.seek(m.t + dt);
+    });
+    if (any) requestAnimationFrame(tick);
+    else { running = false; last = 0; }
+  }
+  function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
+
+  function init(host) {
+    var id = host.getAttribute("data-mm"), sc = D.scenes[id];
+    if (!sc) return;
+    var card = host.parentNode, h = card.querySelector("h2.t"), me = null;
+    var stills = card.querySelector(".stills");
+    function ensure() {
+      if (!me) { host.classList.add("mm-ready"); me = build(host, sc, h ? h.textContent : id); all.push(me); host.__mm = me; }
+      return me;
+    }
+    /* 움직임을 쓸 수 있을 때만 정지 그림을 접어 둔다(자바스크립트가 없으면 그대로 보인다) */
+    if (stills && stills.firstChild) {
+      var d = document.createElement("details"), s = document.createElement("summary");
+      d.className = "mm-stills"; s.textContent = "단계별 그림 보기";
+      d.appendChild(s);
+      while (stills.firstChild) d.appendChild(stills.firstChild);
+      stills.appendChild(d);
+    }
+    host.__ensure = ensure;
+    host.style.minHeight = "240px"; /* 높이 0 이면 화면 경계에서 보임 감지를 놓친다 */
+    if (!window.IntersectionObserver) { ensure(); return; }
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      if (e.isIntersecting) {
+        var m = ensure();
+        m.size();
+        if (e.intersectionRatio >= .2) { m.visible = true; start(); }
+      } else if (me) {
+        /* 화면에서 완전히 벗어났다 돌아오면 처음부터 다시 재생 */
+        me.visible = false;
+        if (!(reduce && reduce.matches)) { me.paused = false; me.seek(0); }
+      }
+    }, { threshold: [0, .2] }).observe(host);
+  }
+  [].forEach.call(document.querySelectorAll(".mm[data-mm]"), init);
+  /* 인쇄에는 움직임 대신 정지 그림이 나가게 펼친다 */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = [].slice.call(document.querySelectorAll("details.mm-stills:not([open])")); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); });
+})();
+</script></body></html>

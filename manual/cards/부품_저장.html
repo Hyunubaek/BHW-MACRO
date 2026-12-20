@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선택 도형 부품화 - 사용 설명서</title><style>
+:root{--ink:#222;--sub:#555;--line:#d6d6d6;--bg:#f3f3f3;--panel:#fafafa;--accent:#c2410c;--accent-bg:#fdeee6}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:17px;line-height:1.55;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.card{width:1100px;background:#fff;padding:24px 30px 18px;margin:0 auto}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.grp-name{font-size:15px;color:var(--sub)}
+h2.t{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.when{font-size:20px;margin:0}
+.when b{color:var(--accent);margin-right:8px}
+.where{margin:10px 0 0;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:6px 12px}
+.where b{margin-right:8px}
+h3{margin:16px 0 8px;font-size:20px;border-left:5px solid var(--accent);padding-left:9px;line-height:1.3}
+.panel{border:1px solid var(--line);background:var(--panel);padding:8px;margin:0 0 10px}
+.cap{font-size:16px;font-weight:700;margin:0 0 6px}
+.imgbox{background:#fff;border:1px solid var(--line);text-align:center;line-height:0}
+.imgbox img{max-width:100%;max-height:720px;width:auto;height:auto}
+.pair{display:flex;gap:8px;align-items:center}
+.pair .panel{flex:1 1 0;min-width:0}
+.arrow{font-size:30px;color:var(--accent);font-weight:700}
+.side{display:grid;grid-template-columns:1fr 500px;gap:22px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:3px 0 7px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:16px}
+ul.need{margin:0 0 8px;padding-left:20px}
+.blk{margin:0;padding:0;list-style:none}
+.blk li{border-left:3px solid var(--line);padding:2px 0 4px 10px;margin:6px 0}
+.blk .m{display:block;color:var(--sub);font-size:16px}
+.undo{background:var(--bg);border:1px solid var(--line);padding:8px 12px;margin:14px 0 0}
+.undo.ok{border-color:var(--accent);background:var(--accent-bg)}
+.undo.warn{border:2px solid var(--ink);background:#fff}
+.undo b{margin-right:8px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--sub);font-weight:700}
+table.opt{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.opt th,table.opt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+table.opt th{background:var(--bg)}
+table.opt td.n{font-weight:700;width:28%}
+table.opt td.d{width:22%}
+.unit{font-size:15px;color:var(--sub);margin:4px 0 0}
+.ft{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--sub);text-align:right}
+/* index */
+.page{max-width:1160px;margin:0 auto;padding:18px 20px 60px;background:#fff}
+h1{margin:0 0 4px;font-size:28px}
+.lead{font-size:19px;margin:0 0 6px}
+.note{font-size:15px;color:var(--sub);margin:4px 0}
+h2.sec{font-size:22px;margin:28px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.box.first{border:2px solid var(--accent);background:var(--accent-bg)}
+.box h4{margin:0 0 6px;font-size:18px}
+.box a,.box p{display:block;margin:2px 0;color:var(--ink)}
+.box a{text-decoration:underline;text-underline-offset:3px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.q{width:100%;font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--ink);border-radius:3px}
+details.item{border:1px solid var(--line);margin:0 0 6px}
+details.item>summary{cursor:pointer;padding:8px 14px;background:var(--panel)}
+details.item>summary b{display:inline-block;min-width:240px;margin-right:10px}
+details.item>summary span{color:var(--sub);font-size:16px}
+details.item .card{width:100%;padding:16px 18px}
+.links{font-size:15px;margin:8px 0 0}
+.links a{color:var(--accent)}
+.hide{display:none!important}
+@media (max-width:900px){.cards3,.jobs,.side{grid-template-columns:1fr}.pair{flex-direction:column}}
+body{background:#f3f3f3}.card{margin:14px auto}</style></head><body><section class="card"><div class="hd"><div class="grp-name">도형·배치</div><h2 class="t">선택 도형 부품화</h2><p class="when">선택한 도형을 이름·분류를 붙여 내 부품함에 저장합니다. 여러 개를 고르면 한 묶음이 됩니다.</p><p class="where"><b>누르는 곳</b>[BHW 매크로] 탭 &gt; BHW 도구 묶음 &gt; [도형·배치] &gt; [선택 도형 부품화]</p></div><h3>따라 하기</h3><ul class="need"><li>준비: 도형 1개 이상 선택</li></ul><ol class="steps"><li>도형을 고른 뒤 누릅니다. 고르지 않았으면 선택 안내 창이 먼저 뜹니다.</li><li>&#x27;부품 이름&#x27;(40자 이내)을 적고 &#x27;분류&#x27;를 고릅니다. 새 분류를 만들려면 &#x27;새 분류 이름&#x27;에 적습니다. 처음 분류는 &#x27;내 부품&#x27;입니다.</li><li>[저장]을 누르면 부품 폴더(사용자 설정 폴더 아래 BHW_PPT_Macro\parts)에 저장됩니다. PowerPoint 를 다시 열어도, 다른 파일에서도 [내 부품함]에 같은 목록이 뜹니다.</li></ol><h3>안 될 때</h3><ul class="blk"><li>이름이 비어 있음<span class="m">이름을 입력하세요. 이름이 비어 있으면 저장하지 않습니다.</span></li><li>같은 이름이 이미 있음<span class="m">같은 이름의 부품이 이미 있습니다 (&#x27;&lt;이름&gt;&#x27;, 분류 &lt;분류&gt;). 다른 이름을 쓰거나, 이미 있는 부품을 고치려면 [부품 일괄 갱신]을 쓰세요.</span></li><li>도형이 너무 많음<span class="m">선택한 도형이 너무 많습니다 (낱개 도형 N개, 최대 300개). 더 작은 묶음으로 나누어 저장하세요.</span></li><li>슬라이드 틀(개체 틀)을 고름<span class="m">슬라이드 틀의 제목·본문 상자(개체 틀)는 부품으로 쓸 수 없습니다. 일반 도형만 골라 주세요.</span></li><li>부품 파일이 8 MB 초과<span class="m">저장한 부품 파일이 너무 큽니다 (최대 8 MB). 그림이 많은 도형은 부품으로 쓰기 어렵습니다.</span></li><li>링크·동작이 있는 도형(하이퍼링크·슬라이드 이동 단추·글자에 건 링크·연결 그림·임베드 개체·미디어·연결 차트)<span class="m">이 도형에는 링크·동작이 있어 부품으로 저장할 수 없습니다.</span></li></ul><div class="undo "><b>되돌리기</b>슬라이드가 바뀌지 않음</div><details class="more"><summary>바꿀 수 있는 설정 전체 보기</summary><table class="opt"><tr><th>이름</th><th>처음에 골라져 있는 것</th><th>뜻 · 고를 수 있는 것</th></tr><tr><td class="n">부품 이름</td><td class="d">(비어 있음)</td><td>40자 이내. 이미 있는 이름은 쓸 수 없습니다.</td></tr><tr><td class="n">분류</td><td class="d">내 부품</td><td>기존 분류 중 하나, 또는 새 분류 이름(20자 이내)</td></tr></table><p class="unit">그림에 보이는 값은 예시라서 처음 값과 다를 수 있습니다.</p></details><div class="ft">BHW PPT 매크로 사용 설명서</div></section></body></html>
