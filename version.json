@@ -1,9 +1,9 @@
 {
   "typ": "update",
-  "version": "2.2.10",
-  "file": "dist/PPT_macro_2.2.10.ppam",
-  "sha256": "56319824f3b9e43bdef8e80aa4762d71ad4e4b185d06390f5181bc245bde36cc",
-  "notes": "버전별로 바뀐 내용을 보는 [새 소식]이 생겼습니다.",
+  "version": "2.2.11",
+  "file": "dist/PPT_macro_2.2.11.ppam",
+  "sha256": "fe0b052c4ee0fb0971350e9295e4f5486f4bda76e34f59be524604ee4992d82e",
+  "notes": "잠긴 기능 옆에 [잠김] 표시가 붙습니다. 회사 템플릿(회사 로고·회사 소개 내용)은 [회사 메일 인증]을 하면 열립니다.",
   "date": "2026-12-23",
   "lock": false,
   "assets": [
